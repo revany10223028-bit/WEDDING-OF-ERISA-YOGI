@@ -1,0 +1,1050 @@
+:root {
+    --ink: #292a2c;
+    --charcoal: #383a3d;
+    --grey: #77797d;
+    --silver: #c5c6c8;
+    --paper: #f7f6f2;
+    --white: #fff;
+    --line: #deddd8;
+    --muted: #a5a5a2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.75;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: var(--grey);
+    text-transform: uppercase;
+}
+
+.light {
+    color: #e6e5e2;
+}
+
+
+/* =================================
+   SISTEM FOTO LATAR BELAKANG SECTION
+================================= */
+
+.has-bg {
+    position: relative;
+    background-color: #292a2c;
+    background-image: var(--bg-img);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.bg-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* Overlay gelap untuk section berteks putih */
+
+.dark-overlay {
+    background: linear-gradient( to bottom, rgba(20, 20, 22, 0.55), rgba(20, 20, 22, 0.72));
+}
+
+
+/* Overlay terang semi-transparan agar foto tetap terlihat namun teks gelap terbaca jelas */
+
+.light-overlay {
+    background: rgba(247, 246, 242, 0.86);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.section-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+
+/* =================================
+   COVER PEMBUKA (OPENING SCREEN)
+================================= */
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    min-height: 100svh;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 22px;
+    overflow: hidden;
+}
+
+.opening-screen:before,
+.opening-screen:after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 260px;
+    height: 260px;
+    border: 1px solid #ffffff24;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.opening-screen:before {
+    top: -130px;
+    left: -100px;
+}
+
+.opening-screen:after {
+    bottom: -150px;
+    right: -100px;
+}
+
+.opening-ornament {
+    position: relative;
+    z-index: 2;
+    color: #d8d6cf99;
+    font-size: 42px;
+    margin: 8px 0;
+}
+
+.opening-screen .eyebrow {
+    color: #eee5d9;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.opening-screen h1,
+.hero h1,
+.closing-section h2 {
+    font: 500 clamp(54px, 11vw, 100px)/.95 "Cormorant Garamond", serif;
+    margin: 18px 0;
+}
+
+.opening-screen h1 span,
+.hero h1 em,
+.closing-section h2 em {
+    color: #d9c7b5;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.opening-date {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #f2e9df;
+}
+
+.guest-card {
+    margin: 28px auto 24px;
+    padding: 20px 18px;
+    max-width: 340px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: grid;
+    gap: 6px;
+}
+
+.guest-card span,
+.guest-card small {
+    font-size: 11px;
+    color: #f2f2ef;
+}
+
+.guest-card strong {
+    font: 500 25px "Cormorant Garamond", serif;
+    color: #fff;
+}
+
+
+/* =================================
+   TOMBOL (BUTTONS)
+================================= */
+
+.button {
+    border: 0;
+    text-decoration: none;
+    display: inline-flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 23px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.button-light {
+    background: #eee7df;
+    color: var(--ink);
+    border: 1px solid #eee7df;
+}
+
+.button-light:hover {
+    background: #d9d9d5;
+}
+
+.button-dark {
+    background: var(--ink);
+    color: #fff;
+}
+
+.button-dark:hover {
+    background: #555;
+}
+
+.button-outline {
+    border: 1px solid #ffffffa8;
+    color: white;
+    background: transparent;
+}
+
+.button-outline:hover {
+    background: white;
+    color: var(--ink);
+}
+
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    height: 100svh;
+    min-height: 620px;
+    position: relative;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, #1116, #1113), linear-gradient(0deg, #1118, transparent 65%);
+    pointer-events: none;
+}
+
+.top-nav {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff30;
+}
+
+.nav-brand {
+    font: 600 23px "Cormorant Garamond", serif;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-brand span {
+    color: #ccc;
+}
+
+.nav-link {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 12vw, 125px);
+    text-shadow: 0 3px 30px #0005;
+}
+
+.hero-date {
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin: 25px 0 35px;
+}
+
+.hero-caption {
+    position: absolute;
+    bottom: 25px;
+    z-index: 2;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #eee;
+}
+
+
+/* =================================
+   UMUM & INTRO
+================================= */
+
+.section-pad {
+    padding: 95px 22px;
+}
+
+.intro,
+.couple-section,
+.gallery-section,
+.rsvp-section {
+    text-align: center;
+}
+
+.floral-mark {
+    font-size: 36px;
+    color: #8f8f8a;
+    margin: 25px;
+}
+
+.intro h2 {
+    font: 500 clamp(31px, 6vw, 48px)/1.1 "Cormorant Garamond", serif;
+    margin: 20px 0;
+}
+
+.intro h2 em,
+.section-heading em {
+    font-style: italic;
+    color: #6f7074;
+}
+
+.body-copy {
+    font: 400 17px/1.9 "Cormorant Garamond", serif;
+    color: #444;
+    max-width: 620px;
+    margin: 15px auto;
+}
+
+.arabic-quote {
+    font-size: 21px;
+    line-height: 2.1;
+    max-width: 700px;
+    margin: 40px auto 8px;
+    color: #333;
+}
+
+.verse-note {
+    font-size: 11px;
+    color: var(--charcoal);
+    letter-spacing: 2px;
+}
+
+
+/* =================================
+   COUNTDOWN & GIFT
+================================= */
+
+.countdown-section,
+.gift-section {
+    color: white;
+    text-align: center;
+}
+
+.section-heading {
+    font: 500 clamp(40px, 7vw, 62px)/1.05 "Cormorant Garamond", serif;
+    margin: 13px 0 25px;
+}
+
+.light-heading em {
+    color: #d0d0cc;
+}
+
+.light-copy {
+    font: 15px/1.8 "Cormorant Garamond", serif;
+    color: #dededb;
+    max-width: 570px;
+    margin: 10px auto;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    margin: 35px auto 15px;
+    flex-wrap: wrap;
+}
+
+.countdown div {
+    width: 100px;
+    padding: 17px 8px;
+    border: 1px solid #ffffff55;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+    display: grid;
+}
+
+.countdown strong {
+    font: 500 39px "Cormorant Garamond", serif;
+}
+
+.countdown span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #d2d2cf;
+}
+
+
+/* =================================
+   PROFIL MEMPELAI
+================================= */
+
+.couple-grid {
+    max-width: 850px;
+    margin: 45px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 70px 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.person-card {
+    padding: 10px;
+}
+
+.portrait-frame {
+    max-width: 290px;
+    margin: 0 auto 25px;
+    padding: 9px;
+    border: 1px solid #b5b4af;
+    border-radius: 160px 160px 5px 5px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.portrait-frame img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    border-radius: 150px 150px 2px 2px;
+}
+
+.person-card h3,
+.event-card h3,
+.gift-card h3 {
+    font: 500 32px "Cormorant Garamond", serif;
+    margin: 8px 0;
+}
+
+.person-card>p:last-child {
+    font: 14px/1.9 "Cormorant Garamond", serif;
+    color: #4f4f4f;
+}
+
+.person-card b {
+    font-weight: 600;
+    color: #292a2c;
+}
+
+.ampersand {
+    font: italic 48px "Cormorant Garamond", serif;
+    color: #666;
+}
+
+
+/* =================================
+   LOVE STORY
+================================= */
+
+.story-section {
+    text-align: center;
+}
+
+.story-intro {
+    margin-bottom: 40px;
+}
+
+.timeline {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: left;
+    border-left: 1px solid #9d9d98;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 38px 5px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -36px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #555;
+    border: 3px solid var(--paper);
+    outline: 1px solid #777;
+}
+
+.timeline-item h3 {
+    font: 500 30px "Cormorant Garamond", serif;
+    margin: 4px 0;
+}
+
+.timeline-item p:last-child {
+    font: 16px/1.8 "Cormorant Garamond", serif;
+    color: #4a4a4a;
+}
+
+.small-note {
+    font-size: 10px;
+    color: #666;
+    margin: 18px auto 0;
+    max-width: 560px;
+}
+
+.small-note.light-copy {
+    color: #d0d0cc;
+}
+
+
+/* =================================
+   DETAIL ACARA (EVENT)
+================================= */
+
+.event-section {
+    text-align: center;
+}
+
+.event-date {
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin: 20px 0 35px;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 800px;
+    margin: 0 auto 35px;
+}
+
+.event-card {
+    background: rgba(247, 246, 242, 0.92);
+    padding: 35px 20px;
+    border: 1px solid #d4d3ce;
+}
+
+.event-icon {
+    font-size: 27px;
+    color: #6d6e70;
+}
+
+.event-card h3 {
+    font-size: 34px;
+}
+
+.event-card>p:nth-of-type(2) {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.event-line {
+    display: block;
+    width: 45px;
+    height: 1px;
+    background: #aaa;
+    margin: 20px auto;
+}
+
+.event-address {
+    font: 15px/1.9 "Cormorant Garamond", serif;
+    color: #555;
+}
+
+
+/* =================================
+   GALERI GRID 2 KOLOM (UTUH / TIDAK TERPOTONG)
+================================= */
+
+.gallery-full-list {
+    max-width: 820px;
+    margin: 35px auto 0;
+    column-count: 2;
+    /* Tetap 2 kolom berdampingan seperti awal */
+    column-gap: 14px;
+    /* Jarak antar kolom */
+}
+
+.gallery-photo-full {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 14px;
+    /* Jarak antar baris foto */
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    cursor: zoom-in;
+    break-inside: avoid;
+    /* Mencegah foto terbelah antar kolom */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+.gallery-photo-full img {
+    width: 100%;
+    height: auto;
+    /* Mengikuti tinggi asli foto (portrait maupun landscape) */
+    display: block;
+    transition: transform .45s ease;
+}
+
+.gallery-photo-full:hover img {
+    transform: scale(1.03);
+}
+
+
+/* =================================
+   GIFT & RSVP
+================================= */
+
+.gift-card {
+    max-width: 370px;
+    margin: 35px auto 15px;
+    padding: 30px 20px;
+    background: rgba(247, 246, 242, 0.95);
+    color: var(--ink);
+    border: 1px solid #c7c7c2;
+}
+
+.gift-card h3 {
+    margin: 13px 0;
+}
+
+.account-number {
+    font-size: 21px;
+    letter-spacing: 2px;
+    margin: 10px 0;
+}
+
+.gift-card>p:nth-of-type(2) {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 760px;
+    margin: 35px auto 18px;
+}
+
+.gift-grid .gift-card {
+    max-width: 100%;
+    margin: 0;
+}
+
+.gift-card .account-owner {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.gift-address-box {
+    max-width: 760px;
+    margin: 0 auto 15px;
+    padding: 32px 24px;
+    background: rgba(247, 246, 242, 0.95);
+    color: var(--ink);
+    border: 1px solid #c7c7c2;
+}
+
+.gift-address-box h3 {
+    font: 500 30px "Cormorant Garamond", serif;
+    margin: 8px 0 12px;
+}
+
+.gift-receiver {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.gift-address-text {
+    font: 16px/1.8 "Cormorant Garamond", serif;
+    color: #555;
+    max-width: 560px;
+    margin: 0 auto 22px;
+}
+
+@media (max-width: 650px) {
+    .gift-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rsvp-form {
+    max-width: 520px;
+    margin: 35px auto 15px;
+    text-align: left;
+    display: grid;
+    gap: 9px;
+}
+
+.rsvp-form label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #444;
+    margin-top: 9px;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #c9c8c2;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    outline: none;
+    border-radius: 0;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+    border-color: #555;
+}
+
+.rsvp-form .button {
+    margin-top: 12px;
+    width: 100%;
+}
+
+.form-note {
+    font-size: 10px;
+    color: #666;
+    max-width: 520px;
+    margin: 10px auto;
+}
+
+.wishes-list {
+    max-width: 520px;
+    margin: 25px auto;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 0 15px;
+}
+
+.wish-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.wish-item:last-child {
+    border-bottom: 0;
+}
+
+.wish-item strong {
+    font: 600 20px "Cormorant Garamond", serif;
+}
+
+.wish-item span {
+    font-size: 10px;
+    color: #666;
+    margin-left: 8px;
+}
+
+.wish-item p {
+    font: 15px "Cormorant Garamond", serif;
+    color: #444;
+    margin-top: 5px;
+}
+
+
+/* =================================
+   PENUTUP & FOOTER
+================================= */
+
+.closing-section {
+    padding: 100px 22px;
+    text-align: center;
+    color: white;
+}
+
+.closing-section h2 {
+    font-size: clamp(55px, 10vw, 95px);
+}
+
+.closing-section .section-inner>p:not(.eyebrow) {
+    max-width: 540px;
+    margin: 15px auto;
+    font: 17px/1.8 "Cormorant Garamond", serif;
+    color: #e1e1df;
+}
+
+.closing-section .closing-thanks {
+    font-size: 29px !important;
+    margin: 30px auto !important;
+}
+
+footer {
+    background: #202123;
+    color: #aaa;
+    text-align: center;
+    padding: 22px;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =================================
+   KONTROL MUSIK, SLIDE & LIGHTBOX
+================================= */
+
+.music-control,
+.back-top {
+    position: fixed;
+    z-index: 20;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ffffff66;
+    border-radius: 50%;
+    background: #292a2c;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 18px #0002;
+}
+
+.music-control {
+    bottom: 20px;
+}
+
+.back-top {
+    bottom: 75px;
+}
+
+.music-control.playing {
+    animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #101112ed;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox button {
+    position: absolute;
+    top: 15px;
+    right: 22px;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+.slide-navigation {
+    position: fixed;
+    z-index: 19;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 7px 13px;
+    background: #292a2cef;
+    color: #fff;
+    border: 1px solid #ffffff45;
+    border-radius: 30px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+.slide-navigation button {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+}
+
+.slide-navigation span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    min-width: 55px;
+    text-align: center;
+}
+
+
+/* =================================
+   RESPONSIF UNTUK HP
+================================= */
+
+@media (max-width: 650px) {
+    .section-pad {
+        padding: 72px 19px;
+    }
+    .nav-link {
+        font-size: 8px;
+    }
+    .top-nav {
+        padding: 18px 20px;
+    }
+    .opening-screen h1 {
+        font-size: 58px;
+    }
+    .guest-card {
+        padding: 18px 14px;
+    }
+    .couple-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+    .ampersand {
+        font-size: 35px;
+    }
+    .portrait-frame {
+        max-width: 270px;
+    }
+    .portrait-frame img {
+        height: 330px;
+    }
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+    .gallery-full-list {
+        column-count: 2;
+        /* Di layar HP tetap 2 kolom agar tidak terlalu panjang ke bawah */
+        column-gap: 10px;
+    }
+    .gallery-photo-full {
+        margin-bottom: 10px;
+    }
+    .countdown {
+        gap: 7px;
+    }
+    .countdown div {
+        width: 74px;
+        padding: 13px 4px;
+    }
+    .countdown strong {
+        font-size: 31px;
+    }
+    .hero {
+        min-height: 600px;
+    }
+    .hero-caption {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+    .slide-navigation {
+        bottom: 18px;
+        left: 50%;
+        gap: 10px;
+        padding: 6px 10px;
+    }
+    .slide-navigation button {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#292a2c">
+    <meta name="description" content="Undangan pernikahan Erisa Rosdiani dan Yogi Permana, 3 Januari 2027.">
+    <title>The Wedding of Erisa &amp; Yogi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="music/wedding.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Layar Pembuka dengan Foto Latar Belakang -->
+    <div class="opening-screen has-bg" id="openingScreen" style="--bg-img: url('images/bg-opening.jpg');">
+        <div class="bg-overlay dark-overlay"></div>
+        <div class="section-inner">
+            <div class="opening-ornament ornament-top">✿</div>
+            <p class="eyebrow">THE WEDDING OF</p>
+            <h1>Erisa <span>&amp;</span> Yogi</h1>
+            <p class="opening-date">MINGGU, 03 JANUARI 2027</p>
+            <div class="guest-card">
+                <span>Kepada Yth.</span>
+                <strong id="guestNameCover">Bapak/Ibu/Saudara/i</strong>
+                <small>Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir.</small>
+            </div>
+            <button class="button button-light" id="openInvitation">Buka Undangan <span>↗</span></button>
+            <div class="opening-ornament ornament-bottom">❀</div>
+        </div>
+    </div>
+
+    <main id="mainContent" class="is-hidden">
+        <!-- Hero Section -->
+        <header class="hero has-bg" id="home" style="--bg-img: url('images/bg-hero.jpg');">
+            <div class="bg-overlay dark-overlay"></div>
+            <div class="hero-shade"></div>
+            <nav class="top-nav">
+                <a href="#home" class="nav-brand">E <span>&amp;</span> Y</a>
+                <a href="#detail" class="nav-link">Wedding Day · 03.01.2027</a>
+            </nav>
+            <div class="hero-content section-inner">
+                <p class="eyebrow light">WE ARE GETTING MARRIED</p>
+                <h1>Erisa <em>&amp;</em> Yogi</h1>
+                <p class="hero-date">03 . 01 . 2027</p>
+                <a class="button button-outline" href="#intro">Jelajahi Undangan <span>↓</span></a>
+            </div>
+            <div class="hero-caption">A DAY TO REMEMBER · A LOVE TO CELEBRATE</div>
+        </header>
+
+        <!-- Intro / Salam Pembuka -->
+        <section class="intro section-pad reveal has-bg" id="intro" style="--bg-img: url('images/bg-intro.jpg');">
+            <div class="bg-overlay light-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+                <div class="floral-mark">❀</div>
+                <h2>Assalamu’alaikum<br><em>Warahmatullahi Wabarakatuh</em></h2>
+                <p class="body-copy">Maha suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
+                <p class="body-copy">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+                <p class="arabic-quote">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً</p>
+                <p class="verse-note">QS. Ar-Rum: 21</p>
+            </div>
+        </section>
+
+        <!-- Countdown -->
+        <section class="countdown-section section-pad reveal has-bg" style="--bg-img: url('images/bg-countdown.jpg');">
+            <div class="bg-overlay dark-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow light">SAVE THE DATE</p>
+                <h2 class="section-heading light-heading">Counting <em>Down</em></h2>
+                <p class="light-copy">Menuju hari bahagia kami</p>
+                <div class="countdown" aria-label="Hitung mundur pernikahan">
+                    <div><strong id="days">00</strong><span>HARI</span></div>
+                    <div><strong id="hours">00</strong><span>JAM</span></div>
+                    <div><strong id="minutes">00</strong><span>MENIT</span></div>
+                    <div><strong id="seconds">00</strong><span>DETIK</span></div>
+                </div>
+                <p id="countdownMessage" class="light-copy"></p>
+            </div>
+        </section>
+
+        <!-- Profil Mempelai -->
+        <section class="couple-section section-pad reveal has-bg" id="mempelai" style="--bg-img: url('images/bg-couple.jpg');">
+            <div class="bg-overlay light-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow">THE BRIDE &amp; THE GROOM</p>
+                <h2 class="section-heading">Two souls, <em>one story.</em></h2>
+                <div class="couple-grid">
+                    <article class="person-card">
+                        <div class="portrait-frame"><img src="images/erisa.jpg" alt="Foto Erisa Rosdiani" onerror="this.src='images/placeholder.svg'"></div>
+                        <p class="eyebrow">THE BRIDE</p>
+                        <h3>Erisa Rosdiani, S.E.</h3>
+                        <p>Putri kedua dari<br><b>Bapak Drs. Endang Nuryamin</b><br>&amp; Ibu Rina Herlina</p>
+                    </article>
+                    <div class="ampersand">&amp;</div>
+                    <article class="person-card">
+                        <div class="portrait-frame"><img src="images/yogi.jpg" alt="Foto Yogi Permana" onerror="this.src='images/placeholder.svg'"></div>
+                        <p class="eyebrow">THE GROOM</p>
+                        <h3>Yogi Permana</h3>
+                        <p>Putra ketiga dari<br><b>Bapak Ohan Rohana</b><br>&amp; Ibu Imas Masriah (Alm.)</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Story -->
+        <section class="story-section section-pad reveal has-bg" id="story" style="--bg-img: url('images/bg-story.jpg');">
+            <div class="bg-overlay light-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow">A LITTLE CHAPTER OF US</p>
+                <h2 class="section-heading">Our Love <em>Story</em></h2>
+                <p class="body-copy story-intro">Setiap kisah memiliki waktunya sendiri. Inilah beberapa bab perjalanan kami menuju hari istimewa.</p>
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <p class="eyebrow">THE BEGINNING</p>
+                        <h3>Awal Kisah</h3>
+                        <p>Singkat cerita, di awal Februari kisah cinta ini dimulai dari membalas story Facebook. Lalu dengan komunikasi yang cukup intens, rasa itu mulai tumbuh. Tidak ada yang kebetulan di dunia ini, semua sudah tersusun rapi oleh Sang
+                            Maha Kuasa. Kami pertama bertemu pada tanggal 26 Februari 2023 dan pada saat itu pula kami memantapkan pilihan.</p>
+                    </article>
+                    <article class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <p class="eyebrow">2THE PROMISE</p>
+                        <h3>Lamaran</h3>
+                        <p>Berawal dari kisah tanpa rencana, bahkan tidak punya tanggal jadian, setelah lama jarak menjadi ujian bagi kami, namun cinta selalu menemukan cara untuk tetap bertahan. Kini waktu menyatukan kami menuju satu langkah ikatan suci,
+                            hingga akhirnya pada tanggal 27 September 2026 kami melangsungkan lamaran.</p>
+                    </article>
+                    <article class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <p class="eyebrow">THE WEDDING</p>
+                        <h3>Menikah</h3>
+                        <p>Percayalah bukan karena bertemu lalu berjodoh, tetapi karena berjodohlah akhirnya kami dipertemukan. Setelah menjalin hubungan selama 4 tahun, kami memutuskan untuk mengikrarkan janji suci pernikahan kami yang InsyaAllah akan dilaksanakan
+                            pada bulan Januari 2027.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detail Acara (Akad, Resepsi & Google Maps) -->
+        <section class="event-section section-pad reveal has-bg" id="detail" style="--bg-img: url('images/bg-event.jpg');">
+            <div class="bg-overlay light-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow">JOIN OUR SPECIAL DAY</p>
+                <h2 class="section-heading">Wedding <em>Event</em></h2>
+                <p class="event-date">MINGGU · 03 JANUARI 2027</p>
+                <div class="event-grid">
+                    <article class="event-card">
+                        <span class="event-icon">✧</span>
+                        <p class="eyebrow">CEREMONY</p>
+                        <h3>Akad Nikah</h3>
+                        <p>09.00 WIB</p>
+                        <span class="event-line"></span>
+                        <p class="event-address">Kp. Bojongrapih RT. 002 RW. 004<br>Desa Mandalahayu, Kec. Salopa<br>Kab. Tasikmalaya</p>
+                    </article>
+                    <article class="event-card">
+                        <span class="event-icon">❀</span>
+                        <p class="eyebrow">CELEBRATION</p>
+                        <h3>Resepsi Pernikahan</h3>
+                        <p>11.00 WIB – Selesai</p>
+                        <span class="event-line"></span>
+                        <p class="event-address">Kp. Bojongrapih RT. 002 RW. 004<br>Desa Mandalahayu, Kec. Salopa<br>Kab. Tasikmalaya</p>
+                    </article>
+                </div>
+                <a class="button button-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kp+Bojongrapih+RT+002+RW+004+Desa+Mandalahayu+Salopa+Tasikmalaya">Buka Google Maps ↗</a>
+            </div>
+        </section>
+
+        <!-- Galeri Foto (Utuh / Tanpa Terpotong & Tanpa Video) -->
+        <section class="gallery-section section-pad reveal has-bg" id="gallery" style="--bg-img: url('images/bg-gallery.jpg');">
+            <div class="bg-overlay light-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow">CAPTURED MOMENTS</p>
+                <h2 class="section-heading">Our <em>Gallery</em></h2>
+                <p class="body-copy">Sepenggal momen yang ingin kami kenang selamanya.</p>
+                <div class="gallery-full-list">
+                    <button class="gallery-photo-full" data-full="images/prewed-1.jpg">
+                        <img src="images/prewed-1.jpg" alt="Foto prewedding 1" onerror="this.src='images/placeholder.svg'">
+                    </button>
+                    <button class="gallery-photo-full" data-full="images/prewed-2.jpg">
+                        <img src="images/prewed-2.jpg" alt="Foto prewedding 2" onerror="this.src='images/placeholder.svg'">
+                    </button>
+                    <button class="gallery-photo-full" data-full="images/prewed-3.jpg">
+                        <img src="images/prewed-3.jpg" alt="Foto prewedding 3" onerror="this.src='images/placeholder.svg'">
+                    </button>
+                    <button class="gallery-photo-full" data-full="images/prewed-4.jpg">
+                        <img src="images/prewed-4.jpg" alt="Foto prewedding 4" onerror="this.src='images/placeholder.svg'">
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Gift (Amplop Digital & Kirim Kado) -->
+        <section class="gift-section section-pad reveal has-bg" id="gift" style="--bg-img: url('images/bg-gift.jpg');">
+            <div class="bg-overlay dark-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow light">A TOKEN OF LOVE</p>
+                <h2 class="section-heading light-heading">Wedding <em>Gift</em></h2>
+                <p class="light-copy">Doa restu Anda merupakan hadiah terindah bagi kami. Namun, apabila ingin berbagi tanda kasih, dapat melalui informasi berikut.</p>
+
+                <!-- Amplop Digital (2 Rekening) -->
+                <div class="gift-grid">
+                    <div class="gift-card">
+                        <p class="eyebrow">AMPLOP DIGITAL · BANK MANDIRI</p>
+                        <h3 id="bankName1">Bank Mandiri</h3>
+                        <p class="account-number" id="accountNumber1">1770017114155</p>
+                        <p class="account-owner" id="accountOwner1">ERISA ROSDIANI</p>
+                        <button class="button button-dark copy-btn" data-copy="1770017114155">Salin No. Rekening</button>
+                    </div>
+
+                    <div class="gift-card">
+                        <p class="eyebrow">AMPLOP DIGITAL · SEABANK</p>
+                        <h3 id="bankName2">SeaBank</h3>
+                        <p class="account-number" id="accountNumber2">901818351371</p>
+                        <p class="account-owner" id="accountOwner2">YOGI PERMANA</p>
+                        <button class="button button-dark copy-btn" data-copy="901818351371">Salin No. Rekening</button>
+                    </div>
+                </div>
+
+                <!-- Kirim Kado Fisik -->
+                <div class="gift-address-box">
+                    <p class="eyebrow">bagi yang ingin menerima kado bisa mengirimkannya ke alamat berikut</p>
+                    <h3>Alamat Penerima</h3>
+                    <p class="gift-receiver">Penerima: <strong>YOGI PERMANA</strong></p>
+                    <p class="gift-address-text" id="giftAddress">Gang Pangkalan 1, Kp. Pangkalan RT 03 RW 07, Kel. Karsamenak, Kec. Kawalu, Kota Tasikmalaya, Jawa Barat, Indonesia</p>
+                    <button class="button button-dark copy-btn" data-copy="YOGI PERMANA - Gang Pangkalan 1, Kp. Pangkalan RT 03 RW 07, Kel. Karsamenak, Kec. Kawalu, Kota Tasikmalaya, Jawa Barat, Indonesia">Salin Alamat Kado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & Wishes -->
+        <section class="rsvp-section section-pad reveal has-bg" id="rsvp" style="--bg-img: url('images/bg-rsvp.jpg');">
+            <div class="bg-overlay light-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow">KINDLY RESPOND</p>
+                <h2 class="section-heading">RSVP &amp; <em>Wishes</em></h2>
+                <p class="body-copy">Mohon konfirmasi kehadiran dan kirimkan doa terbaik untuk kami.</p>
+                <form id="rsvpForm" class="rsvp-form">
+                    <label for="senderName">Nama</label>
+                    <input id="senderName" name="name" required maxlength="70" placeholder="Nama Anda">
+                    <label for="attendance">Konfirmasi Kehadiran</label>
+                    <select id="attendance" name="attendance" required>
+                        <option value="">Pilih konfirmasi</option>
+                        <option value="Hadir">Hadir</option>
+                        <option value="Tidak dapat hadir">Tidak dapat hadir</option>
+                    </select>
+                    <label for="guestCount">Jumlah tamu</label>
+                    <select id="guestCount" name="guests">
+                        <option value="1">1 orang</option>
+                        <option value="2">2 orang</option>
+                        <option value="3">3 orang</option>
+                        <option value="4">4 orang</option>
+                    </select>
+                    <label for="message">Ucapan &amp; doa</label>
+                    <textarea id="message" name="message" rows="4" maxlength="500" placeholder="Tuliskan ucapan dan doa..."></textarea>
+                    <button class="button button-dark" type="submit">Kirim Konfirmasi</button>
+                </form>
+                <p class="form-note" id="formNote">Catatan: versi HTML/CSS/JavaScript ini menyimpan ucapan di browser perangkat ini saja. Untuk menerima ucapan dari semua tamu, perlu layanan database/backend.</p>
+                <div class="wishes-list" id="wishesList" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Penutup -->
+        <section class="closing-section reveal has-bg" style="--bg-img: url('images/bg-closing.jpg');">
+            <div class="bg-overlay dark-overlay"></div>
+            <div class="section-inner">
+                <p class="eyebrow light">WITH LOVE</p>
+                <h2>Erisa <em>&amp;</em> Yogi</h2>
+                <p>Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
+                <p class="closing-thanks">Terima kasih</p>
+                <p class="eyebrow light">WASSALAMU’ALAIKUM WARAHMATULLAHI WABARAKATUH</p>
+            </div>
+        </section>
+        <footer>THE WEDDING OF ERISA &amp; YOGI · 03 JANUARI 2027</footer>
+    </main>
+
+    <button class="music-control is-hidden" id="musicToggle" aria-label="Putar atau jeda musik">♫</button>
+    <button class="back-top is-hidden" id="backTop" aria-label="Kembali ke atas">↑</button>
+    <div class="slide-navigation is-hidden" id="slideNavigation" aria-label="Navigasi slide">
+        <button type="button" id="previousSlide" aria-label="Slide sebelumnya">‹</button>
+        <span id="slideCounter">01 / 10</span>
+        <button type="button" id="nextSlide" aria-label="Slide berikutnya">›</button>
+    </div>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button id="closeLightbox" aria-label="Tutup">×</button>
+        <img id="lightboxImage" src="" alt="Foto galeri ukuran penuh">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

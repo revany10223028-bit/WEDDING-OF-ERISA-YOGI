@@ -1,0 +1,1 @@
+Masukkan file musik MP3 ke folder ini dan beri nama wedding.mp3. Musik akan mulai diputar setelah tamu menekan tombol Buka Undangan.
